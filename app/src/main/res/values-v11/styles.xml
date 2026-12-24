@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="AppTheme" parent="@android:style/Theme.Holo">
+    <style name="Platform" parent="@android:style/Theme.Holo">
+        <item name="android:actionBarStyle">@style/Metro.ActionBar</item>
+    </style>
+
+    <style name="Metro.ActionBar" parent="@android:style/Widget.Holo.ActionBar">
+        <item name="android:background">@color/metro_bg</item>
     </style>
 </resources>

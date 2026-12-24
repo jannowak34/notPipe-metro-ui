@@ -28,6 +28,7 @@ import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.List;
 
+import io.github.gohoski.notpipe.ui.MetroPivot;
 import io.github.gohoski.notpipe.api.ChannelApi;
 import io.github.gohoski.notpipe.api.Manager;
 import io.github.gohoski.notpipe.api.Metadata;
@@ -132,6 +133,7 @@ public class ChannelActivity extends Activity {
         }
 
         tabHost.addTab(tabHost.newTabSpec("videos").setIndicator(getString(R.string.videos)).setContent(R.id.videos));
+        MetroPivot.apply(tabHost.getTabWidget(), 22);
 
         sortingSpinner = (Spinner) findViewById(R.id.sorting_spinner);
         if (NotPipe.SDK < 11 && sortingSpinner != null) {

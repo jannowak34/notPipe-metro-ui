@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Platform" parent="@android:style/Theme.Holo">
+        <item name="android:actionBarStyle">@style/Metro.ActionBar</item>
+        <item name="android:colorAccent">@color/metro_accent</item>
+        <item name="android:colorControlHighlight">#40FFFFFF</item>
+        <item name="android:statusBarColor">@color/metro_bg</item>
+    </style>
+</resources>

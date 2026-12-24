@@ -17,6 +17,9 @@
         android:maxLength="100"/>
 
     <ImageButton
+        android:background="@drawable/metro_tile"
+        android:paddingLeft="12dip"
+        android:paddingRight="12dip"
         android:id="@+id/search_btn"
         android:layout_width="wrap_content"
         android:layout_height="fill_parent"

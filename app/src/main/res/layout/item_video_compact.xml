@@ -21,7 +21,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="bottom|right"
             android:layout_margin="5dip"
-            android:background="#AA000000"
+            android:background="@color/metro_accent"
             android:padding="3dip"
             android:textColor="#FFFFFF"
             android:textSize="12sp"

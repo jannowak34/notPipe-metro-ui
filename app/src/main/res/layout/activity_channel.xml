@@ -34,12 +34,11 @@
             android:orientation="vertical"
             android:paddingLeft="10dp">
             <TextView
+    style="@style/Metro.Title"
                 android:id="@+id/title"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 tools:text="Goida"
-                android:textSize="18sp"
-                android:textStyle="bold"
                 android:textColor="@android:color/primary_text_dark_nodisable"/>
             <TextView
                 android:id="@+id/subscribers"

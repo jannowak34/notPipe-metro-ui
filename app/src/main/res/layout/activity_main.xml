@@ -65,11 +65,10 @@
                     android:orientation="vertical"
                     android:visibility="gone">
                     <TextView
+    style="@style/Metro.Title"
                         android:layout_width="fill_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/no_popular"
-                        android:textSize="18sp"
-                        android:textStyle="bold"
                         android:gravity="center"/>
                     <TextView
                         android:layout_width="fill_parent"
@@ -158,13 +157,12 @@
                     android:padding="16dp">
 
                     <TextView
+    style="@style/Metro.Header"
                         android:id="@+id/me_status"
                         android:layout_width="fill_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/not_logged_in"
-                        android:textSize="16sp"
-                        android:textStyle="bold"
-                        android:gravity="center"
+                        android:gravity="left"
                         android:paddingBottom="8dp" />
 
                     <LinearLayout
@@ -182,14 +180,13 @@
                             android:scaleType="centerCrop" />
 
                         <TextView
+    style="@style/Metro.Title"
                             android:id="@+id/me_channel_title"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:layout_marginLeft="12dp"
                             android:layout_marginRight="8dp"
-                            android:textSize="16sp"
-                            android:textStyle="bold"
                             android:maxLines="2"
                             android:ellipsize="end" />
 
@@ -228,13 +225,12 @@
                         android:text="@string/login" />
 
                     <TextView
+    style="@style/Metro.Header"
                         android:id="@+id/me_history_title"
                         android:layout_width="fill_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="16dp"
                         android:text="@string/history"
-                        android:textSize="16sp"
-                        android:textStyle="bold"
                         android:visibility="gone" />
 
                     <ProgressBar

@@ -49,6 +49,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Random;
 
+import io.github.gohoski.notpipe.ui.MetroPivot;
 import io.github.gohoski.notpipe.api.Auth;
 import io.github.gohoski.notpipe.api.Codec;
 import io.github.gohoski.notpipe.api.ContentUnavailableException;
@@ -1810,6 +1811,7 @@ public class VideoActivity extends Activity {
                 }
             }
         }
+        MetroPivot.apply(widget, 20);
         tabHost.setOnTabChangedListener(new TabHost.OnTabChangeListener() {
             public void onTabChanged(final String tabId) {
                 tabHost.post(new Runnable() {

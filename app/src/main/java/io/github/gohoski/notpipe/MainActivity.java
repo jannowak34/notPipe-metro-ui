@@ -37,6 +37,7 @@ import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
 
+import io.github.gohoski.notpipe.ui.MetroPivot;
 import io.github.gohoski.notpipe.api.Auth;
 import io.github.gohoski.notpipe.api.ChannelApi;
 import io.github.gohoski.notpipe.api.Manager;
@@ -408,6 +409,7 @@ public class MainActivity extends Activity implements InstancesUpdater.OnInstanc
                             ViewGroup.LayoutParams.FILL_PARENT));
                 }
             }
+            MetroPivot.apply(tabWidget, 26);
             tabHost.setOnTabChangedListener(new TabHost.OnTabChangeListener() {
                 @Override
                 public void onTabChanged(String tabId) {

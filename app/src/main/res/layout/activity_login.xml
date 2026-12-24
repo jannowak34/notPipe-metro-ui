@@ -17,11 +17,10 @@
             android:orientation="vertical">
 
             <TextView
+    style="@style/Metro.Title"
                 android:layout_width="fill_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/auth_choose"
-                android:textStyle="bold"
-                android:textSize="16sp" />
+                android:text="@string/auth_choose" />
 
             <RadioGroup
                 android:id="@+id/auth_backend_group"
@@ -71,10 +70,10 @@
                 android:layout_marginTop="8dp">
 
                 <TextView
+    style="@style/Metro.Title"
                     android:layout_width="fill_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/instance"
-                    android:textStyle="bold" />
+                    android:text="@string/instance" />
 
                 <TextView
                     android:layout_width="fill_parent"
@@ -119,12 +118,11 @@
                 android:visibility="gone" />
 
             <TextView
+    style="@style/Metro.Title"
                 android:id="@+id/auth_url_display"
                 android:layout_width="fill_parent"
                 android:layout_height="wrap_content"
-                android:textSize="16sp"
                 android:textColor="#3366CC"
-                android:textStyle="bold"
                 android:gravity="center"/>
 
             <TextView
@@ -135,12 +133,11 @@
                 android:gravity="center"/>
 
             <TextView
+    style="@style/Metro.Title"
                 android:id="@+id/auth_code_display"
                 android:layout_width="fill_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center"
-                android:textSize="26sp"
-                android:textStyle="bold"
                 android:padding="8dp" />
 
             <Button

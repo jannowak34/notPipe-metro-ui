@@ -1,5 +1,51 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="AppTheme" parent="@android:style/Theme">
+    <style name="Platform" parent="@android:style/Theme">
+    </style>
+
+    <style name="AppTheme" parent="Platform">
+        <item name="android:windowBackground">@color/metro_bg</item>
+        <item name="android:colorBackground">@color/metro_bg</item>
+        <item name="android:buttonStyle">@style/Metro.Button</item>
+        <item name="android:editTextStyle">@style/Metro.EditText</item>
+        <item name="android:autoCompleteTextViewStyle">@style/Metro.AutoComplete</item>
+        <item name="android:listViewStyle">@style/Metro.ListView</item>
+    </style>
+
+    <style name="Metro.Button" parent="@android:style/Widget.Button">
+        <item name="android:background">@drawable/metro_button</item>
+        <item name="android:textColor">@color/metro_button_text</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:minHeight">44dip</item>
+    </style>
+
+    <style name="Metro.EditText" parent="@android:style/Widget.EditText">
+        <item name="android:background">@drawable/metro_field</item>
+        <item name="android:textColor">#000000</item>
+        <item name="android:textColorHint">#777777</item>
+    </style>
+
+    <style name="Metro.AutoComplete" parent="@android:style/Widget.AutoCompleteTextView">
+        <item name="android:background">@drawable/metro_field</item>
+        <item name="android:textColor">#000000</item>
+        <item name="android:textColorHint">#777777</item>
+    </style>
+
+    <style name="Metro.ListView" parent="@android:style/Widget.ListView">
+        <item name="android:listSelector">@drawable/metro_list_selector</item>
+        <item name="android:divider">@null</item>
+        <item name="android:dividerHeight">12dip</item>
+        <item name="android:cacheColorHint">@color/metro_bg</item>
+        <item name="android:fadingEdge">none</item>
+    </style>
+
+    <style name="Metro.Title" parent="">
+        <item name="android:textSize">17sp</item>
+        <item name="android:textColor">@color/metro_fg</item>
+    </style>
+
+    <style name="Metro.Header" parent="">
+        <item name="android:textSize">24sp</item>
+        <item name="android:textColor">@color/metro_fg</item>
     </style>
 </resources>

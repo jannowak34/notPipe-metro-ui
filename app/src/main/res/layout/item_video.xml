@@ -21,7 +21,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="bottom|right"
             android:layout_margin="5dip"
-            android:background="#AA000000"
+            android:background="@color/metro_accent"
             android:padding="3dip"
             android:textColor="#FFFFFF"
             android:textSize="12sp"
@@ -48,10 +48,10 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
             <TextView
+    style="@style/Metro.Title"
                 android:id="@+id/video_title"
                 android:layout_width="fill_parent"
                 android:layout_height="wrap_content"
-                android:textStyle="bold"
                 android:maxLines="2"
                 android:ellipsize="end"
                 tools:text="Exampletitle" />

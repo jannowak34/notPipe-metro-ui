@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Metro.Title" parent="">
+        <item name="android:textSize">17sp</item>
+        <item name="android:textColor">@color/metro_fg</item>
+        <item name="android:fontFamily">sans-serif-light</item>
+    </style>
+
+    <style name="Metro.Header" parent="">
+        <item name="android:textSize">24sp</item>
+        <item name="android:textColor">@color/metro_fg</item>
+        <item name="android:fontFamily">sans-serif-light</item>
+    </style>
+</resources>

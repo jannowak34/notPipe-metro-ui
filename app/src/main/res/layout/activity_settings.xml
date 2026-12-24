@@ -20,11 +20,10 @@
             android:padding="16dp">
 
             <TextView
+    style="@style/Metro.Title"
                 android:layout_width="fill_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/instances"
-                android:textStyle="bold"
-                android:textSize="20sp"
                 android:paddingBottom="8dp"
                 android:textColor="@android:color/primary_text_dark"/>
 
@@ -97,11 +96,10 @@
                 android:visibility="gone"/>
 
             <TextView
+    style="@style/Metro.Title"
                 android:layout_width="fill_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/playback"
-                android:textStyle="bold"
-                android:textSize="20sp"
                 android:paddingTop="20dp"
                 android:textColor="@android:color/primary_text_dark"/>
 
@@ -111,11 +109,11 @@
                 android:orientation="horizontal"
                 android:gravity="center_vertical">
                 <TextView
+    style="@style/Metro.Title"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="@string/video_player"
-                    android:textStyle="bold"/>
+                    android:text="@string/video_player"/>
                 <Spinner
                     android:id="@+id/player_spinner"
                     android:layout_width="wrap_content"
@@ -178,11 +176,11 @@
                 android:orientation="horizontal"
                 android:gravity="center_vertical">
                 <TextView
+    style="@style/Metro.Title"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="@string/video_quality"
-                    android:textStyle="bold"/>
+                    android:text="@string/video_quality"/>
                 <Spinner
                     android:id="@+id/quality_spinner"
                     android:layout_width="wrap_content"
@@ -196,11 +194,10 @@
                 android:text="@string/quality_recommend"/>
 
             <TextView
+    style="@style/Metro.Title"
                 android:layout_width="fill_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/conversion"
-                android:textStyle="bold"
-                android:textSize="20sp"
                 android:paddingTop="24dp"
                 android:textColor="@android:color/primary_text_dark"/>
 
@@ -224,11 +221,11 @@
                 android:visibility="gone"
                 tools:visibility="visible">
                 <TextView
+    style="@style/Metro.Title"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="@string/video_codec"
-                    android:textStyle="bold"/>
+                    android:text="@string/video_codec"/>
                 <Spinner
                     android:id="@+id/codec_spinner"
                     android:layout_width="wrap_content"
@@ -237,11 +234,10 @@
             </LinearLayout>
 
             <TextView
+    style="@style/Metro.Title"
                 android:layout_width="fill_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/general"
-                android:textStyle="bold"
-                android:textSize="20sp"
                 android:paddingTop="24dp"
                 android:textColor="@android:color/primary_text_dark"/>
 
@@ -252,11 +248,10 @@
                 android:text="@string/force_landscape"/>
 
             <TextView
+    style="@style/Metro.Title"
                 android:layout_width="fill_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/hide_shorts"
-                android:textStyle="bold"
-                android:textSize="20sp"
                 android:paddingTop="24dp"
                 android:textColor="@android:color/primary_text_dark"/>
 
