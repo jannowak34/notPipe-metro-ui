@@ -6,6 +6,9 @@
     <style name="AppTheme" parent="Platform">
         <item name="android:windowBackground">@color/metro_bg</item>
         <item name="android:colorBackground">@color/metro_bg</item>
+        <item name="android:progressBarStyle">@style/Metro.Progress</item>
+        <item name="android:checkboxStyle">@style/Metro.CheckBox</item>
+        <item name="android:spinnerStyle">@style/Metro.Spinner</item>
         <item name="android:buttonStyle">@style/Metro.Button</item>
         <item name="android:editTextStyle">@style/Metro.EditText</item>
         <item name="android:autoCompleteTextViewStyle">@style/Metro.AutoComplete</item>
@@ -47,5 +50,23 @@
     <style name="Metro.Header" parent="">
         <item name="android:textSize">24sp</item>
         <item name="android:textColor">@color/metro_fg</item>
+    </style>
+
+    <style name="Metro.Progress" parent="@android:style/Widget.ProgressBar">
+        <item name="android:indeterminateDrawable">@drawable/metro_dots</item>
+        <item name="android:indeterminateOnly">true</item>
+        <item name="android:minWidth">200dip</item>
+        <item name="android:maxWidth">200dip</item>
+        <item name="android:minHeight">6dip</item>
+        <item name="android:maxHeight">6dip</item>
+    </style>
+
+    <style name="Metro.CheckBox" parent="@android:style/Widget.CompoundButton.CheckBox">
+        <item name="android:button">@drawable/metro_checkbox</item>
+        <item name="android:paddingLeft">40dip</item>
+    </style>
+
+    <style name="Metro.Spinner" parent="@android:style/Widget.Spinner">
+        <item name="android:background">@drawable/metro_button</item>
     </style>
 </resources>

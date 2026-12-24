@@ -49,6 +49,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Random;
 
+import io.github.gohoski.notpipe.ui.MetroMediaController;
 import io.github.gohoski.notpipe.ui.MetroPivot;
 import io.github.gohoski.notpipe.api.Auth;
 import io.github.gohoski.notpipe.api.Codec;
@@ -873,7 +874,7 @@ public class VideoActivity extends Activity {
                         AspectRatioVideoView arvv = (AspectRatioVideoView) videoView;
                         arvv.setVideoDimensions(mp.getVideoWidth(), mp.getVideoHeight());
 
-                        MediaController mc = new MediaController(context);
+                        MediaController mc = new MetroMediaController(context);
                         //mc.setAnchorView(videoFrame);
                         videoView.setMediaController(mc);
 

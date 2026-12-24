@@ -5,5 +5,11 @@
         <item name="android:colorAccent">@color/metro_accent</item>
         <item name="android:colorControlHighlight">#40FFFFFF</item>
         <item name="android:statusBarColor">@color/metro_bg</item>
+        <item name="android:alertDialogTheme">@style/Metro.Dialog</item>
+    </style>
+
+    <style name="Metro.Dialog" parent="@android:style/Theme.Material.Dialog.Alert">
+        <item name="android:windowBackground">@color/metro_chrome</item>
+        <item name="android:colorAccent">@color/metro_accent</item>
     </style>
 </resources>
