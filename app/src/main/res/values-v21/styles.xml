@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Platform" parent="@android:style/Theme.Holo">
+    <style name="Platform" parent="@android:style/Theme.Holo.Light">
         <item name="android:actionBarStyle">@style/Metro.ActionBar</item>
         <item name="android:colorAccent">@color/metro_accent</item>
         <item name="android:colorControlHighlight">#40FFFFFF</item>
@@ -8,8 +8,12 @@
         <item name="android:alertDialogTheme">@style/Metro.Dialog</item>
     </style>
 
-    <style name="Metro.Dialog" parent="@android:style/Theme.Material.Dialog.Alert">
-        <item name="android:windowBackground">@color/metro_chrome</item>
-        <item name="android:colorAccent">@color/metro_accent</item>
+    <style name="Metro.Dialog" parent="@android:style/Theme.Material.Light.Dialog.Alert">
+                <item name="android:colorAccent">@color/metro_accent</item>
+    </style>
+
+    <style name="Main" parent="@style/AppTheme">
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowActionBar">false</item>
     </style>
 </resources>

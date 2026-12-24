@@ -1,10 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Platform" parent="@android:style/Theme.Holo">
+    <style name="Platform" parent="@android:style/Theme.Holo.Light">
         <item name="android:actionBarStyle">@style/Metro.ActionBar</item>
     </style>
 
-    <style name="Metro.ActionBar" parent="@android:style/Widget.Holo.ActionBar">
-        <item name="android:background">@color/metro_bg</item>
+    <style name="Metro.ActionBar" parent="@android:style/Widget.Holo.Light.ActionBar">
+        <item name="android:background">@color/metro_chrome</item>
+        <item name="android:titleTextStyle">@style/Metro.BarTitle</item>
+    </style>
+
+    <style name="Main" parent="@style/AppTheme">
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowActionBar">false</item>
+    </style>
+    <style name="Metro.BarTitle" parent="">
+        <item name="android:textColor">#FFFFFF</item>
+        <item name="android:textSize">18sp</item>
     </style>
 </resources>

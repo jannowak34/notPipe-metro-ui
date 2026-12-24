@@ -1810,4 +1810,21 @@ public class MainActivity extends Activity implements InstancesUpdater.OnInstanc
         List<VideoInfo> videos;
         Exception error;
     }
+
+    /* Click handlers of the header and the bottom app bar. */
+    public void openMe(android.view.View v) {
+        android.widget.TabHost tabs = (android.widget.TabHost) findViewById(R.id.tabHost);
+        if (tabs != null) tabs.setCurrentTab(2);
+    }
+
+    public void openSearch(android.view.View v) {
+        android.widget.TabHost tabs = (android.widget.TabHost) findViewById(R.id.tabHost);
+        if (tabs != null) tabs.setCurrentTab(0);
+        android.widget.ListView list = (android.widget.ListView) findViewById(R.id.videos);
+        if (list != null) list.setSelection(0);
+    }
+
+    public void openMore(android.view.View v) {
+        openOptionsMenu();
+    }
 }

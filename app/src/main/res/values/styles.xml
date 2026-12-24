@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Platform" parent="@android:style/Theme">
+    <style name="Platform" parent="@android:style/Theme.Light">
     </style>
 
     <style name="AppTheme" parent="Platform">
@@ -68,5 +68,9 @@
 
     <style name="Metro.Spinner" parent="@android:style/Widget.Spinner">
         <item name="android:background">@drawable/metro_button</item>
+    </style>
+
+    <style name="Main" parent="@style/AppTheme">
+        <item name="android:windowNoTitle">true</item>
     </style>
 </resources>

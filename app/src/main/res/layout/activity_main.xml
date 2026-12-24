@@ -17,6 +17,8 @@
             android:focusable="true"
             android:focusableInTouchMode="true"/>
 
+        <include layout="@layout/wp_header" />
+
         <TabWidget
             android:id="@android:id/tabs"
             android:layout_width="fill_parent"
@@ -25,7 +27,8 @@
         <FrameLayout
             android:id="@android:id/tabcontent"
             android:layout_width="fill_parent"
-            android:layout_height="fill_parent">
+            android:layout_height="0dip"
+            android:layout_weight="1">
 
             <FrameLayout
                 android:id="@+id/home"
@@ -256,5 +259,6 @@
                 </ScrollView>
             </LinearLayout>
         </FrameLayout>
+        <include layout="@layout/wp_appbar" />
     </LinearLayout>
 </TabHost>
