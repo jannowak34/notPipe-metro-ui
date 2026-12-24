@@ -1,4 +1,4 @@
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="fill_parent" android:layout_height="58dip" android:background="#1F1F1F">
-<ImageButton android:layout_width="44dip" android:layout_height="44dip" android:layout_centerInParent="true" android:src="@drawable/wp_home" android:scaleType="fitCenter" android:padding="8dip" android:background="@drawable/metro_round" android:onClick="openSearch"/>
+<ImageButton android:layout_width="44dip" android:layout_height="44dip" android:layout_centerInParent="true" android:src="@drawable/wp_home" android:scaleType="fitCenter" android:padding="8dip" android:background="@drawable/metro_round" android:onClick="goHome"/>
 <TextView android:layout_width="56dip" android:layout_height="fill_parent" android:layout_alignParentRight="true" android:gravity="center_horizontal" android:text="•••" android:textColor="#FFFFFF" android:onClick="openMore"/>
 </RelativeLayout>

@@ -410,6 +410,8 @@ public class MainActivity extends Activity implements InstancesUpdater.OnInstanc
                 }
             }
             MetroPivot.apply(tabWidget, 26);
+            // the account page is opened by the person icon, not by a pivot
+            if (tabWidget.getChildCount() > 2) tabWidget.getChildAt(2).setVisibility(View.GONE);
             tabHost.setOnTabChangedListener(new TabHost.OnTabChangeListener() {
                 @Override
                 public void onTabChanged(String tabId) {
@@ -1811,21 +1813,90 @@ public class MainActivity extends Activity implements InstancesUpdater.OnInstanc
         Exception error;
     }
 
-    /* Click handlers of the header and the bottom app bar. */
-    public void openMe(android.view.View v) {
-        android.widget.TabHost tabs = (android.widget.TabHost) findViewById(R.id.tabHost);
-        if (tabs != null) tabs.setCurrentTab(2);
+    /* Header, bottom bar and slide-in panels. */
+    private int beforeAccount;
+
+    private void slide(View view, float fromX, float fromY) {
+        android.view.animation.TranslateAnimation a = new android.view.animation.TranslateAnimation(
+                1, fromX, 1, 0, 1, fromY, 1, 0);
+        a.setDuration(250);
+        view.setVisibility(View.VISIBLE);
+        view.startAnimation(a);
     }
 
-    public void openSearch(android.view.View v) {
-        android.widget.TabHost tabs = (android.widget.TabHost) findViewById(R.id.tabHost);
-        if (tabs != null) tabs.setCurrentTab(0);
-        android.widget.ListView list = (android.widget.ListView) findViewById(R.id.videos);
-        if (list != null) list.setSelection(0);
+    private boolean close(int id) {
+        View view = findViewById(id);
+        if (view == null || view.getVisibility() != View.VISIBLE) return false;
+        view.clearAnimation();
+        view.setVisibility(View.GONE);
+        return true;
     }
 
-    public void openMore(android.view.View v) {
-        openOptionsMenu();
+    public void openMe(View v) {
+        TabHost tabs = (TabHost) findViewById(R.id.tabHost);
+        close(R.id.wp_browse);
+        close(R.id.wp_menu);
+        if (tabs.getCurrentTab() == 2) {
+            tabs.setCurrentTab(beforeAccount);
+        } else {
+            beforeAccount = tabs.getCurrentTab();
+            tabs.setCurrentTab(2);
+            slide(findViewById(R.id.me), 0, -1);
+        }
+    }
+
+    public void openSearch(View v) {
+        close(R.id.wp_browse);
+        close(R.id.wp_menu);
+        ((TabHost) findViewById(R.id.tabHost)).setCurrentTab(0);
+        View row = findViewById(R.id.wp_searchrow);
+        if (row != null) {
+            row.setVisibility(View.VISIBLE);
+            android.widget.ListView list = (android.widget.ListView) findViewById(R.id.videos);
+            list.setSelection(0);
+            View query = findViewById(R.id.search_query);
+            query.requestFocus();
+            ((android.view.inputmethod.InputMethodManager) getSystemService(INPUT_METHOD_SERVICE))
+                    .showSoftInput(query, 0);
+        }
+    }
+
+    /** The round bottom button returns to the start page. */
+    public void goHome(View v) {
+        close(R.id.wp_browse);
+        close(R.id.wp_menu);
+        ((TabHost) findViewById(R.id.tabHost)).setCurrentTab(0);
+    }
+
+    public void openMore(View v) {
+        View menu = findViewById(R.id.wp_menu);
+        if (menu == null) openOptionsMenu();
+        else if (!close(R.id.wp_menu)) slide(menu, 0, 1);
+    }
+
+    public void menuSettings(View v) {
+        close(R.id.wp_menu);
+        startActivity(new Intent(this, SettingsActivity.class));
+    }
+
+    /** The app cannot upload by itself, so this opens YouTube's upload page. */
+    public void upload(View v) {
+        close(R.id.wp_menu);
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://www.youtube.com/upload")));
+        } catch (android.content.ActivityNotFoundException e) {
+            e.printStackTrace();
+        }
+    }
+
+    @Override
+    public boolean dispatchKeyEvent(android.view.KeyEvent event) {
+        if (event.getKeyCode() == android.view.KeyEvent.KEYCODE_BACK
+                && event.getAction() == android.view.KeyEvent.ACTION_UP
+                && (close(R.id.wp_menu) || close(R.id.wp_browse))) {
+            return true;
+        }
+        return super.dispatchKeyEvent(event);
     }
 
     /** A red "browse" tile searches for its category. */
@@ -1833,6 +1904,7 @@ public class MainActivity extends Activity implements InstancesUpdater.OnInstanc
         android.widget.TextView query = (android.widget.TextView) findViewById(R.id.search_query);
         View go = findViewById(R.id.search_btn);
         if (query == null || go == null) return;
+        openSearch(tile);
         query.setText((String) tile.getTag());
         go.performClick();
     }
@@ -1866,8 +1938,18 @@ public class MainActivity extends Activity implements InstancesUpdater.OnInstanc
             TabHost tabs = (TabHost) findViewById(R.id.tabHost);
             if (tabs != null && Math.abs(dx) > 90 * getResources().getDisplayMetrics().density
                     && Math.abs(dx) > 2 * Math.abs(dy) && !onChannelStrip(tabs)) {
+                // browse sits to the left of the start page
+                View browse = findViewById(R.id.wp_browse);
+                boolean open = browse != null && browse.getVisibility() == View.VISIBLE;
+                if (browse != null && (open ? dx < 0 : dx > 0 && tabs.getCurrentTab() == 0)) {
+                    event.setAction(android.view.MotionEvent.ACTION_CANCEL);
+                    super.dispatchTouchEvent(event);
+                    if (open) close(R.id.wp_browse);
+                    else slide(browse, -1, 0);
+                    return true;
+                }
                 int next = tabs.getCurrentTab() + (dx < 0 ? 1 : -1);
-                if (next >= 0 && next <= 2) {
+                if (!open && next >= 0 && next <= 1) {
                     event.setAction(android.view.MotionEvent.ACTION_CANCEL);
                     super.dispatchTouchEvent(event);
                     tabs.setCurrentTab(next);
