@@ -1795,6 +1795,16 @@ public class VideoActivity extends Activity {
             }));
             hasDummy = true;
         }
+        // "details" comes first: move the description block under the pivots
+        View details = findViewById(R.id.video_meta);
+        if (!hasDummy && details != null) {
+            ViewGroup content = tabHost.getTabContentView();
+            if (details.getParent() != content) {
+                ((ViewGroup) details.getParent()).removeView(details);
+                content.addView(details);
+            }
+            tabHost.addTab(tabHost.newTabSpec("details").setIndicator("details").setContent(R.id.video_meta));
+        }
         tabHost.addTab(tabHost.newTabSpec("related").setIndicator(getString(R.string.related)).setContent(R.id.related));
         tabHost.addTab(tabHost.newTabSpec("comments").setIndicator(getString(R.string.comments)).setContent(R.id.comments));
 

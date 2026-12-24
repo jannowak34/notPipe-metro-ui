@@ -24,8 +24,7 @@
                 android:layout_width="fill_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/instances"
-                android:paddingBottom="8dp"
-                android:textColor="@android:color/primary_text_dark"/>
+                android:paddingBottom="8dp"/>
 
             <CheckBox
                 android:id="@+id/update_chk"
@@ -100,8 +99,7 @@
                 android:layout_width="fill_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/playback"
-                android:paddingTop="20dp"
-                android:textColor="@android:color/primary_text_dark"/>
+                android:paddingTop="20dp"/>
 
             <LinearLayout
                 android:layout_width="fill_parent"
@@ -198,8 +196,7 @@
                 android:layout_width="fill_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/conversion"
-                android:paddingTop="24dp"
-                android:textColor="@android:color/primary_text_dark"/>
+                android:paddingTop="24dp"/>
 
             <TextView
                 android:layout_width="fill_parent"
@@ -238,8 +235,7 @@
                 android:layout_width="fill_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/general"
-                android:paddingTop="24dp"
-                android:textColor="@android:color/primary_text_dark"/>
+                android:paddingTop="24dp"/>
 
             <CheckBox
                 android:id="@+id/fullscreen_rotate_chk"
@@ -252,8 +248,7 @@
                 android:layout_width="fill_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/hide_shorts"
-                android:paddingTop="24dp"
-                android:textColor="@android:color/primary_text_dark"/>
+                android:paddingTop="24dp"/>
 
             <LinearLayout
                 android:layout_width="fill_parent"

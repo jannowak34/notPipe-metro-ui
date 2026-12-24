@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Metro accent: change this one value to recolour the app (e.g. #1BA1E2 cyan, #339933 green) -->
-    <color name="metro_accent">#AB2B28</color>
-    <color name="metro_bg">#EEEDEB</color>
+    <color name="metro_accent">#AC2A26</color>
+    <color name="metro_bg">#E8E8E8</color>
     <color name="metro_chrome">#403D3D</color>
-    <color name="metro_fg">#222222</color>
-    <color name="metro_subtle">#777777</color>
+    <color name="metro_fg">#464646</color>
+    <color name="metro_subtle">#555555</color>
     <color name="metro_field">#FFFFFF</color>
 </resources>

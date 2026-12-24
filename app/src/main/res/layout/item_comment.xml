@@ -30,7 +30,6 @@
                     android:layout_height="wrap_content"
                     android:singleLine="true"
                     android:ellipsize="end"
-                    android:textColor="@android:color/primary_text_dark"
                     tools:text="\@sigma" />
                 <TextView
                     android:id="@+id/date"

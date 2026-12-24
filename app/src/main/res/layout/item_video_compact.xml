@@ -23,7 +23,6 @@
             android:layout_margin="5dip"
             android:background="@color/metro_accent"
             android:padding="3dip"
-            android:textColor="#FFFFFF"
             android:textSize="12sp"
             android:visibility="gone"
             tools:visibility="visible"
