@@ -1949,7 +1949,7 @@ public class MainActivity extends Activity implements InstancesUpdater.OnInstanc
             try {
                 startActivity(new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url)));
             } catch (android.content.ActivityNotFoundException e) {
-                Toast.makeText(this, R.string.no_browser, Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "No browser available", Toast.LENGTH_SHORT).show();
             }
         }
     }
