@@ -1827,4 +1827,62 @@ public class MainActivity extends Activity implements InstancesUpdater.OnInstanc
     public void openMore(android.view.View v) {
         openOptionsMenu();
     }
+
+    /** A red "browse" tile searches for its category. */
+    public void browse(View tile) {
+        android.widget.TextView query = (android.widget.TextView) findViewById(R.id.search_query);
+        View go = findViewById(R.id.search_btn);
+        if (query == null || go == null) return;
+        query.setText((String) tile.getTag());
+        go.performClick();
+    }
+
+    public void meTile(View tile) {
+        String name = (String) tile.getTag();
+        if ("subs".equals(name)) {
+            ((TabHost) findViewById(R.id.tabHost)).setCurrentTab(1);
+        } else if ("settings".equals(name)) {
+            startActivity(new Intent(this, SettingsActivity.class));
+        } else if ("search".equals(name)) {
+            openSearch(tile);
+        } else {
+            View title = findViewById(R.id.me_history_title);
+            title.requestRectangleOnScreen(new android.graphics.Rect(0, 0, title.getWidth(),
+                    getResources().getDisplayMetrics().heightPixels / 2));
+        }
+    }
+
+    private float swipeX, swipeY;
+
+    /** Swipe left or right to move between pivots, as on Windows Phone. */
+    @Override
+    public boolean dispatchTouchEvent(android.view.MotionEvent event) {
+        if (event.getAction() == android.view.MotionEvent.ACTION_DOWN) {
+            swipeX = event.getRawX();
+            swipeY = event.getRawY();
+        } else if (event.getAction() == android.view.MotionEvent.ACTION_UP) {
+            float dx = event.getRawX() - swipeX;
+            float dy = event.getRawY() - swipeY;
+            TabHost tabs = (TabHost) findViewById(R.id.tabHost);
+            if (tabs != null && Math.abs(dx) > 90 * getResources().getDisplayMetrics().density
+                    && Math.abs(dx) > 2 * Math.abs(dy) && !onChannelStrip(tabs)) {
+                int next = tabs.getCurrentTab() + (dx < 0 ? 1 : -1);
+                if (next >= 0 && next <= 2) {
+                    event.setAction(android.view.MotionEvent.ACTION_CANCEL);
+                    super.dispatchTouchEvent(event);
+                    tabs.setCurrentTab(next);
+                    return true;
+                }
+            }
+        }
+        return super.dispatchTouchEvent(event);
+    }
+
+    /* The horizontal channel strip above the subscriptions list keeps its own scrolling. */
+    private boolean onChannelStrip(TabHost tabs) {
+        if (tabs.getCurrentTab() != 1) return false;
+        View list = findViewById(R.id.subscriptions_list);
+        android.graphics.Rect r = new android.graphics.Rect();
+        return list.getGlobalVisibleRect(r) && swipeY < r.top;
+    }
 }

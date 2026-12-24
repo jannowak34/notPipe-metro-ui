@@ -12,7 +12,7 @@
         android:layout_height="wrap_content"
         android:adjustViewBounds="true"/>
 
-    <LinearLayout
+    <LinearLayout android:background="@color/metro_chrome"
         android:id="@+id/channel"
         android:layout_width="fill_parent"
         android:layout_height="wrap_content"
@@ -33,19 +33,18 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:paddingLeft="10dp">
-            <TextView
+            <TextView android:textColor="#FFFFFF"
     style="@style/Metro.Title"
                 android:id="@+id/title"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                tools:text="Goida"
-                android:textColor="@android:color/primary_text_dark_nodisable"/>
-            <TextView
+                tools:text="Goida"/>
+            <TextView android:textColor="#FFFFFF"
                 android:id="@+id/subscribers"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 tools:text="417 тыс. подписчиков"/>
-            <TextView
+            <TextView android:textColor="#FFFFFF"
                 android:id="@+id/description"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
