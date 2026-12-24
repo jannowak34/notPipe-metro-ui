@@ -1805,8 +1805,8 @@ public class VideoActivity extends Activity {
             }
             tabHost.addTab(tabHost.newTabSpec("details").setIndicator("details").setContent(R.id.video_meta));
         }
-        tabHost.addTab(tabHost.newTabSpec("related").setIndicator(getString(R.string.related)).setContent(R.id.related));
         tabHost.addTab(tabHost.newTabSpec("comments").setIndicator(getString(R.string.comments)).setContent(R.id.comments));
+        tabHost.addTab(tabHost.newTabSpec("related").setIndicator(getString(R.string.related)).setContent(R.id.related));
 
         TabWidget widget = tabHost.getTabWidget();
         if (widget != null) {
