@@ -182,6 +182,7 @@ public class MainActivity extends Activity implements InstancesUpdater.OnInstanc
                 layout = R.layout.item_video_noicon;
             }
             adapter = new VideoAdapter(this, layout, new ArrayList<VideoInfo>());
+            adapter.collapsed = moreButton != null && !expanded;
             setAdapterForView(listView, adapter);
         }
     }
@@ -203,6 +204,8 @@ public class MainActivity extends Activity implements InstancesUpdater.OnInstanc
             ListView lv = (ListView) listView;
             View headerView = getLayoutInflater().inflate(R.layout.header_search, lv, false);
             lv.addHeaderView(headerView, null, false);
+            moreButton = getLayoutInflater().inflate(R.layout.wp_more, lv, false);
+            lv.addFooterView(moreButton, null, false);
             lv.setItemsCanFocus(true);
             searchQuery = (AutoCompleteTextView) headerView.findViewById(R.id.search_query);
             searchBtn = (ImageButton) headerView.findViewById(R.id.search_btn);
@@ -359,6 +362,7 @@ public class MainActivity extends Activity implements InstancesUpdater.OnInstanc
             }
 
             adapter = new VideoAdapter(this, layout, videos);
+            adapter.collapsed = moreButton != null && !expanded;
             setAdapterForView(listView, adapter);
         }
 
@@ -1481,6 +1485,7 @@ public class MainActivity extends Activity implements InstancesUpdater.OnInstanc
             } else if (result.videos != null) {
                 videos = result.videos;
                 adapter = new VideoAdapter(MainActivity.this, R.layout.item_video, videos);
+                adapter.collapsed = moreButton != null && !expanded;
                 if (listView != null) {
                     setAdapterForView(listView, adapter);
                 }
@@ -1569,6 +1574,7 @@ public class MainActivity extends Activity implements InstancesUpdater.OnInstanc
                     isRecommendations = result.isRecommendations;
                     int layout = result.isRecommendations ? R.layout.item_video : R.layout.item_video_noicon;
                     adapter = new VideoAdapter(context, layout, videos);
+                    adapter.collapsed = moreButton != null && !expanded;
                     if (listView != null) {
                         setAdapterForView(listView, adapter);
                     }
@@ -1851,6 +1857,7 @@ public class MainActivity extends Activity implements InstancesUpdater.OnInstanc
         ((TabHost) findViewById(R.id.tabHost)).setCurrentTab(0);
         View row = findViewById(R.id.wp_searchrow);
         if (row != null) {
+            moreVideos(v);
             row.setVisibility(View.VISIBLE);
             android.widget.ListView list = (android.widget.ListView) findViewById(R.id.videos);
             list.setSelection(0);
@@ -1966,5 +1973,18 @@ public class MainActivity extends Activity implements InstancesUpdater.OnInstanc
         View list = findViewById(R.id.subscriptions_list);
         android.graphics.Rect r = new android.graphics.Rect();
         return list.getGlobalVisibleRect(r) && swipeY < r.top;
+    }
+
+    private View moreButton;
+    private boolean expanded;
+
+    /** Unfolds the rest of the list. */
+    public void moreVideos(View v) {
+        expanded = true;
+        if (moreButton != null) moreButton.findViewById(R.id.wp_more_button).setVisibility(View.GONE);
+        if (adapter != null) {
+            adapter.collapsed = false;
+            adapter.notifyDataSetChanged();
+        }
     }
 }

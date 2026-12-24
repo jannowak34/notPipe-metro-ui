@@ -26,4 +26,5 @@
         android:layout_height="fill_parent"
         android:src="@android:drawable/ic_menu_search"/>
 </LinearLayout>
+<TextView style="@style/Metro.Header" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="34sp" android:text="trending"/>
 </LinearLayout>

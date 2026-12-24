@@ -55,6 +55,14 @@ public class VideoAdapter extends ArrayAdapter<VideoInfo> implements ChannelIcon
                 TypedValue.COMPLEX_UNIT_DIP, this.isFullLayout ? 250 : 220, context.getResources().getDisplayMetrics());
     }
 
+    /** When true only the first cards are listed, until "more" is pressed. */
+    public boolean collapsed;
+
+    @Override
+    public int getCount() {
+        return collapsed ? Math.min(3, super.getCount()) : super.getCount();
+    }
+
     public void setChannelIconResolveListener(ChannelIconResolver.OnIconResolvedListener listener) {
         this.iconResolveListener = listener;
     }
@@ -74,6 +82,7 @@ public class VideoAdapter extends ArrayAdapter<VideoInfo> implements ChannelIcon
             holder.videoThumb = (ImageView) row.findViewById(R.id.video_thumbnail);
             holder.channelThumb = (ImageView) row.findViewById(R.id.channel_thumbnail);
             holder.duration = (TextView) row.findViewById(R.id.duration);
+            holder.videoChannel = (TextView) row.findViewById(R.id.video_channel);
             row.setTag(holder);
         } else {
             holder = (ViewHolder) row.getTag();
@@ -97,7 +106,15 @@ public class VideoAdapter extends ArrayAdapter<VideoInfo> implements ChannelIcon
 
         holder.videoTitle.setMaxLines((isCompactLayout || isNoIconLayout) && (video.views <= 0 || video.publishedAt == null) ? 3 : 2);
         holder.videoTitle.setText(video.title);
-        holder.channelTitle.setText(buildMetaText(video));
+        if (holder.videoChannel != null) {
+            // the name goes on the thumbnail, the side panel keeps age and views
+            holder.videoChannel.setText(video.channel);
+            holder.channelTitle.setText(join("\n",
+                    video.publishedAt == null ? null : Utils.formatTimeAgo(context, video.publishedAt),
+                    video.views > 0 ? context.getString(R.string.views, Utils.formatNumber(context, video.views)) : null));
+        } else {
+            holder.channelTitle.setText(buildMetaText(video));
+        }
 
         if (holder.duration != null) {
             if (video.duration != null && video.duration.length() > 0) {
@@ -235,6 +252,7 @@ public class VideoAdapter extends ArrayAdapter<VideoInfo> implements ChannelIcon
         TextView videoTitle;
         TextView channelTitle;
         TextView duration;
+        TextView videoChannel;
         ImageView videoThumb;
         ImageView channelThumb;
         VideoInfo video;
