@@ -20,6 +20,34 @@
         android:orientation="vertical"
         android:visibility="gone"
         tools:visibility="visible">
+        <LinearLayout
+            android:layout_width="fill_parent"
+            android:layout_height="52dip"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="@color/metro_chrome">
+            <ImageView
+                android:layout_width="56dip"
+                android:layout_height="48dip"
+                android:padding="10dip"
+                android:scaleType="fitCenter"
+                android:src="@drawable/wp_person"/>
+            <TextView
+                android:layout_width="0dip"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="YouTube"
+                android:textColor="#FFFFFF"
+                android:textSize="23sp"
+                android:textStyle="bold"/>
+            <ImageView
+                android:layout_width="56dip"
+                android:layout_height="48dip"
+                android:padding="10dip"
+                android:scaleType="fitCenter"
+                android:src="@drawable/wp_search"/>
+        </LinearLayout>
 
         <FrameLayout
             android:id="@+id/video_frame"
@@ -181,8 +209,9 @@
                     android:paddingBottom="8dp">
                     <Button
                         android:id="@+id/like"
-                        android:layout_width="wrap_content"
-                        android:layout_height="fill_parent"
+                        android:layout_width="0dip"
+                        android:layout_weight="1.0"
+                        android:layout_height="52dp"
                         android:drawableLeft="@drawable/ic_like"
                         android:background="@drawable/metro_tile"
                         android:textColor="#FFFFFF"
@@ -196,8 +225,9 @@
 
                     <ImageButton
                         android:id="@+id/dislike"
-                        android:layout_width="wrap_content"
-                        android:layout_height="fill_parent"
+                        android:layout_width="0dip"
+                        android:layout_weight="0.8"
+                        android:layout_height="52dp"
                         android:src="@drawable/ic_dislike"
  android:background="@drawable/metro_tile"
  android:tint="#FFFFFF"
@@ -207,8 +237,9 @@
 
                     <Button
                         android:id="@+id/share"
-                        android:layout_width="wrap_content"
-                        android:layout_height="fill_parent"
+                        android:layout_width="0dip"
+                        android:layout_weight="1.0"
+                        android:layout_height="52dp"
                         android:drawableLeft="@drawable/ic_share"
                         android:background="@drawable/metro_button"
                         android:minHeight="42dp"
