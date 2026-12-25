@@ -1,12 +1,12 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="fill_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:descendantFocusability="blocksDescendants">
-    <FrameLayout android:layout_width="0dip" android:layout_weight="1" android:layout_height="wrap_content">
+    <FrameLayout android:layout_width="0dip" android:layout_weight="0.70" android:layout_height="wrap_content">
         <io.github.gohoski.notpipe.ui.AspectRatioImageView android:id="@+id/video_thumbnail" android:layout_width="fill_parent" android:layout_height="wrap_content" android:scaleType="centerCrop"/>
         <TextView android:id="@+id/video_channel" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_gravity="top" android:paddingLeft="4dip" android:paddingTop="3dip" android:paddingRight="52dip" android:singleLine="true" android:textColor="#FFFFFF" android:textSize="13sp" android:shadowColor="#000000" android:shadowDx="1" android:shadowDy="1" android:shadowRadius="2"/>
         <TextView android:id="@+id/duration" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="top|right" android:padding="4dip" android:background="#99000000" android:textColor="#FFFFFF" android:textSize="12sp" android:visibility="gone"/>
         <TextView android:id="@+id/video_title" style="@style/Metro.Title" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_gravity="bottom" android:padding="4dip" android:background="#99000000" android:textColor="#FFFFFF" android:maxLines="2" android:ellipsize="end"/>
     </FrameLayout>
-    <LinearLayout android:layout_width="100dip" android:layout_height="fill_parent" android:orientation="vertical" android:padding="6dip" android:background="#DBDBDB">
+    <LinearLayout android:layout_width="0dip" android:layout_weight="0.30" android:layout_height="fill_parent" android:orientation="vertical" android:padding="8dip" android:background="#DBDBDB">
         <ImageView android:id="@+id/channel_thumbnail" android:layout_width="48dip" android:layout_height="48dip" android:scaleType="fitCenter"/>
-        <TextView android:id="@+id/channel_title" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="4dip" android:textColor="#555555" android:textSize="11sp" android:maxLines="3" android:ellipsize="end"/>
+        <TextView android:id="@+id/channel_title" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="4dip" android:textColor="#555555" android:textSize="12sp" android:maxLines="3" android:ellipsize="end"/>
     </LinearLayout>
 </LinearLayout>
