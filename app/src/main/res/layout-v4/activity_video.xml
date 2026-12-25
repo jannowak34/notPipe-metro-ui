@@ -131,7 +131,9 @@
                             android:layout_width="fill_parent"
                             android:layout_height="wrap_content"
                             android:orientation="horizontal"
-                            android:layout_marginTop="5dip"
+                            android:layout_marginTop="8dip"
+                            android:paddingTop="6dp"
+                            android:paddingBottom="6dp"
                             android:gravity="center_vertical">
 
                             <ImageView
@@ -208,7 +210,10 @@
                             android:layout_height="fill_parent"
                             android:src="@drawable/ic_dislike"
  android:background="@drawable/metro_tile"
- android:tint="#FFFFFF"/>
+ android:tint="#FFFFFF"
+                        android:layout_marginRight="6dp"
+                        android:minWidth="44dp"
+                        android:minHeight="42dp"/>
 
                         <Button
                             android:id="@+id/share"
