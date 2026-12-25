@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="fill_parent" android:layout_height="wrap_content" android:orientation="vertical">
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="fill_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingLeft="12dp" android:paddingRight="12dp" android:paddingTop="10dp" android:paddingBottom="8dp">
 <LinearLayout android:id="@+id/wp_searchrow" android:visibility="gone"
     android:layout_width="fill_parent"
     android:layout_height="wrap_content"
@@ -26,5 +26,6 @@
         android:layout_height="fill_parent"
         android:src="@android:drawable/ic_menu_search"/>
 </LinearLayout>
-<TextView style="@style/Metro.Header" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="34sp" android:text="trending"/>
+<TextView style="@style/Metro.Header" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="36sp" android:text="trending" android:paddingTop="8dp" android:paddingBottom="2dp"/>
+<TextView android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="videos worth watching" android:textSize="12sp" android:textColor="@color/metro_subtle" android:paddingBottom="6dp"/>
 </LinearLayout>

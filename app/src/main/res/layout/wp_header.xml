@@ -1,5 +1,5 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="fill_parent" android:layout_height="52dip" android:gravity="center_vertical" android:background="@color/metro_chrome">
 <ImageButton android:layout_width="56dip" android:layout_height="48dip" android:src="@drawable/wp_person" android:scaleType="fitCenter" android:padding="10dip" android:background="@drawable/metro_list_selector" android:onClick="openMe"/>
-<TextView android:layout_width="0dip" android:layout_weight="1" android:layout_height="wrap_content" android:gravity="center" android:text="notPipe" android:textColor="#FFFFFF" android:textSize="24sp" android:textStyle="bold"/>
+<TextView android:layout_width="0dip" android:layout_weight="1" android:layout_height="wrap_content" android:gravity="center" android:text="YouTube" android:textColor="#FFFFFF" android:textSize="23sp" android:textStyle="bold"/>
 <ImageButton android:layout_width="56dip" android:layout_height="48dip" android:src="@drawable/wp_search" android:scaleType="fitCenter" android:padding="10dip" android:background="@drawable/metro_list_selector" android:onClick="openSearch"/>
 </LinearLayout>

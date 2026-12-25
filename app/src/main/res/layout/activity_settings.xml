@@ -18,6 +18,9 @@
             android:layout_width="fill_parent"
             android:layout_height="wrap_content"
             android:padding="16dp">
+            <TextView style="@style/Metro.Header" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="settings" android:textSize="36sp" android:paddingTop="8dp" android:paddingBottom="2dp"/>
+            <TextView android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="about" android:textSize="13sp" android:textColor="@color/metro_subtle" android:paddingBottom="20dp"/>
+            
 
             <TextView
     style="@style/Metro.Title"
@@ -99,7 +102,7 @@
                 android:layout_width="fill_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/playback"
-                android:paddingTop="20dp"/>
+                android:paddingTop="24dp" android:paddingBottom="6dp"/>
 
             <LinearLayout
                 android:layout_width="fill_parent"
@@ -196,7 +199,7 @@
                 android:layout_width="fill_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/conversion"
-                android:paddingTop="24dp"/>
+                android:paddingTop="26dp" android:paddingBottom="6dp"/>
 
             <TextView
                 android:layout_width="fill_parent"

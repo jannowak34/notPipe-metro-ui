@@ -1919,15 +1919,38 @@ public class MainActivity extends Activity implements InstancesUpdater.OnInstanc
     public void meTile(View tile) {
         String name = (String) tile.getTag();
         if ("subs".equals(name)) {
+            close(R.id.wp_browse);
             ((TabHost) findViewById(R.id.tabHost)).setCurrentTab(1);
         } else if ("settings".equals(name)) {
             startActivity(new Intent(this, SettingsActivity.class));
         } else if ("search".equals(name)) {
             openSearch(tile);
-        } else {
+        } else if ("uploads".equals(name)) {
+            upload(tile);
+        } else if ("history".equals(name)) {
             View title = findViewById(R.id.me_history_title);
-            title.requestRectangleOnScreen(new android.graphics.Rect(0, 0, title.getWidth(),
-                    getResources().getDisplayMetrics().heightPixels / 2));
+            if (title != null) title.requestRectangleOnScreen(new android.graphics.Rect(0, 0,
+                    title.getWidth(), getResources().getDisplayMetrics().heightPixels / 2));
+        } else {
+            // Saved YouTube collections are not exposed by every configured API instance.
+            // Open the official collection page so the account owner can access the real list.
+            String url;
+            if ("favorites".equals(name)) {
+                url = "https://www.youtube.com/playlist?list=FL";
+            } else if ("watchlater".equals(name)) {
+                url = "https://www.youtube.com/playlist?list=WL";
+            } else if ("likes".equals(name)) {
+                url = "https://www.youtube.com/playlist?list=LL";
+            } else if ("playlists".equals(name)) {
+                url = "https://www.youtube.com/feed/playlists";
+            } else {
+                return;
+            }
+            try {
+                startActivity(new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url)));
+            } catch (android.content.ActivityNotFoundException e) {
+                Toast.makeText(this, "No browser available", Toast.LENGTH_SHORT).show();
+            }
         }
     }
 
