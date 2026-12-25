@@ -48,7 +48,6 @@
                     android:dividerHeight="1dp"
                     android:paddingLeft="8dp"
                     android:paddingRight="8dp"
-                    android:scrollbarStyle="outsideOverlay"
                     tools:listitem="@layout/item_video_noicon"
                     tools:listheader="@layout/header_search"
                     tools:paddingLeft="24dp"
