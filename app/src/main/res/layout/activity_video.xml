@@ -25,7 +25,8 @@
             android:id="@+id/video_frame"
             android:layout_width="fill_parent"
             android:layout_height="wrap_content"
-            android:background="@android:color/black"
+            android:minHeight="190dp"
+            android:background="#000000"
             android:gravity="center">
             <io.github.gohoski.notpipe.ui.AspectRatioVideoView
                 android:id="@+id/video"
@@ -83,7 +84,8 @@
                     android:orientation="horizontal"
                     android:paddingLeft="16dp"
                     android:paddingRight="16dp"
-                    android:paddingTop="16dp"
+                    android:paddingTop="18dp"
+                    android:paddingBottom="10dp"
                     android:gravity="top">
 
                     <LinearLayout
@@ -103,6 +105,8 @@
                             android:layout_width="fill_parent"
                             android:layout_height="wrap_content"
                             android:textSize="12sp"
+                            android:textColor="@color/metro_subtle"
+                            android:paddingBottom="6dp"
                             tools:text="1356 views   8 days ago"/>
 
                         <LinearLayout
@@ -110,7 +114,9 @@
                             android:layout_width="fill_parent"
                             android:layout_height="wrap_content"
                             android:orientation="horizontal"
-                            android:layout_marginTop="5dip"
+                            android:layout_marginTop="8dip"
+                            android:paddingTop="6dp"
+                            android:paddingBottom="6dp"
                             android:gravity="center_vertical">
                             <ImageView
                                 android:id="@+id/channel_thumbnail"
@@ -167,7 +173,9 @@
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
                     android:paddingLeft="16dp"
-                    android:paddingRight="16dp">
+                    android:paddingRight="16dp"
+                    android:paddingTop="8dp"
+                    android:paddingBottom="8dp">
                     <Button
                         android:id="@+id/like"
                         android:layout_width="wrap_content"
@@ -177,6 +185,8 @@
                         android:textColor="#FFFFFF"
                         android:paddingLeft="10dp"
                         android:paddingRight="10dp"
+                        android:layout_marginRight="6dp"
+                        android:minHeight="42dp"
                         android:textSize="16sp"
                         android:text="@string/like"
                         tools:text="1356"/>
@@ -187,7 +197,10 @@
                         android:layout_height="fill_parent"
                         android:src="@drawable/ic_dislike"
  android:background="@drawable/metro_tile"
- android:tint="#FFFFFF"/>
+ android:tint="#FFFFFF"
+                        android:layout_marginRight="6dp"
+                        android:minWidth="44dp"
+                        android:minHeight="42dp"/>
 
                     <Button
                         android:id="@+id/share"
@@ -195,6 +208,7 @@
                         android:layout_height="fill_parent"
                         android:drawableLeft="@drawable/ic_share"
                         android:background="@drawable/metro_button"
+                        android:minHeight="42dp"
                         android:text="@string/share"
                         android:singleLine="true"/>
                 </LinearLayout>
